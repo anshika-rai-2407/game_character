@@ -1,65 +1,39 @@
-# game_character
+# Game Character
 
-class GameCharacter:
-    def __init__(self,char_name):
-       self._name = char_name
-       self._health = 100
-       self._mana = 50
-       self._level = 1 
+A Python class that models a game character with health, mana, and level attributes. Health and mana are constrained by setter methods, and leveling up restores both resources.
 
-    @property
-    def name(self):
-        return self._name
+## Features
+- Initialise a character at level 1 with full health and mana.
+- Read character name, health, mana, and level through properties.
+- Keep health within the range 0–100.
+- Keep mana within the range 0–50.
+- Increase the character's level.
+- Restore health and mana when the character levels up.
+- Display character details in a readable format.
 
-    @property
-    def health(self):
-        return self._health
+## Concepts demonstrated
+- Classes and instance attributes
+- Properties and setter methods
+- Attribute bounds and validation
+- Encapsulation
+- String formatting and __str__
+- Methods that update object state
 
-    @health.setter
-    def health(self, value):
-        if value < 0:
-            self._health = 0
-        elif value > 100:
-            self._health = 100
-        else:
-            self._health = value
+## Requirements
+- Python 3.8 or later
+- No third-party packages
 
-    @property
-    def mana(self):
-        return self._mana
+## Run
+```bash
+python game_character.py
+```
 
-    @mana.setter
-    def mana(self, value):
-        if value < 0:
-            self._mana = 0
-        elif value > 50:
-            self._mana = 50
-        else:
-            self._mana = value
+## Project structure
+```text
+game_character/
+├── game_character.py
+└── README.md
+```
 
-    @property
-    def level(self):
-        char_level+=1
-        self.health=100
-        self.mana=50
-
-        return self._level
-        Print(f"{name} leveled up to {level}!")
-
-    def level_up(self):
-        self._level+=1
-        self.health=100
-        self.mana=50
-
-        print(f"{self.name} leveled up to {self._level}!")
-
-
-    def __str__(self):
-        return (
-        f"Name: {self.name}\n"
-        f"Level: {self._level}\n"
-        f"Health: {self.health}\n"
-        f"Mana: {self.mana}"
-    )
-
-
+## Note
+The level property is read-only; level progression is performed through level_up().
